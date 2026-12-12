@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twaalf wachtlijst</title>
+<meta name="claude:search" content="Waitlist landing page for Twaalf, a Dutch budgeting app that spreads yearly costs like insurance, eigen risico and holidays into a small monthly amount. Visitors read what the app does and join the waitlist. Green and off-white design with a twelve-month bar chart, in Dutch with an English switch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F5F1,#121614);--ink:light-dark(#1B1F1D,#ECEEEA);--quiet:light-dark(#5E6662,#A3ABA6);--line:light-dark(#E4E2DA,#2A302D);--green:light-dark(#1F6F5C,#5BC2A6);--band:#1F6F5C;--soft:light-dark(#E3F1EC,#1B2B26);--amber:#D98A1C;--amberSoft:light-dark(#FBEBD3,#3A2A12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-weight:700;font-size:22px;letter-spacing:-.01em;display:flex;gap:10px;align-items:center}
+.logo i{width:26px;height:26px;border-radius:7px;background:var(--green);display:inline-grid;place-items:center;color:#fff;font-style:normal;font-size:14px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{font:inherit;font-size:14px;border:0;background:none;color:var(--quiet);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center;padding:36px 0 64px}
+h1{font-weight:300;font-size:clamp(36px,5.2vw,58px);line-height:1.05;letter-spacing:-.02em;margin:0 0 20px}
+.lead{font-size:19px;color:var(--quiet);max-width:34em;margin:0 0 28px}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:#fff;text-decoration:none;font-weight:600;padding:15px 24px;border-radius:12px;min-height:48px}
+.cta:focus-visible,.lang button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.fine{font-size:14px;color:var(--quiet);margin-top:12px}
+.chart{background:light-dark(#fff,#18201D);border:1px solid var(--line);border-radius:20px;padding:24px}
+.chart h2{font-size:16px;font-weight:600;margin:0 0 4px}
+.chart p{margin:0 0 18px;font-size:14px;color:var(--quiet)}
+.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:240px;position:relative;border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.bar b{display:block;background:var(--amber);border-radius:5px 5px 0 0;opacity:.9}
+.bar span{position:absolute;bottom:calc(var(--h) + 4px);left:50%;transform:translateX(-50%);font-size:11px;white-space:nowrap;color:var(--quiet)}
+.flat{position:absolute;left:0;right:0;border-top:3px solid var(--green)}
+.flat em{position:absolute;right:0;top:-28px;font-style:normal;font-size:13px;font-weight:600;color:var(--green);background:var(--soft);padding:2px 8px;border-radius:6px}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;font-size:12px;color:var(--quiet);text-align:center;margin-top:6px}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--quiet);margin-top:14px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.band{background:var(--band);color:#fff;padding:64px 0}
+.band h2{font-weight:300;font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0 0 36px;max-width:22em}
+.points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.points h3{font-size:19px;margin:0 0 8px}
+.points p{margin:0;color:#D6EBE4;font-size:16px}
+.faq{padding:64px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px}
+.faq h2{font-weight:300;font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:600;cursor:pointer;min-height:28px}
+details p{margin:10px 0 0;color:var(--quiet)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--quiet)}
+[data-l=en]{display:none}
+html[lang=en] [data-l=nl]{display:none}
+html[lang=en] [data-l=en]{display:revert}
+@media(max-width:860px){.hero,.faq{grid-template-columns:minmax(0,1fr);gap:32px}.points{grid-template-columns:minmax(0,1fr);gap:24px}.bars{height:200px}.bar span{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><i>12</i>Twaalf</div>
+    <div class="lang" role="group" aria-label="Taal / Language">
+      <button id="nl" aria-pressed="true">NL</button><button id="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1 data-l="nl">Weet in januari al wat december kost.</h1>
+      <h1 data-l="en">Know in January what December will cost.</h1>
+      <p class="lead" data-l="nl">Twaalf zet je jaarlijkse kosten, zoals eigen risico, verzekeringen, wegenbelasting en vakantie, om in een vast bedrag per maand. Zo weet je elke maand wat je echt vrij kunt besteden.</p>
+      <p class="lead" data-l="en">Twaalf turns your yearly costs, like your health insurance excess, insurance premiums, road tax and holidays, into one steady amount per month. So every month you know what you can really spend.</p>
+      <a class="cta" id="join" href="#"><span data-l="nl">Zet me op de wachtlijst</span><span data-l="en">Join the waitlist</span> →</a>
+      <p class="fine" data-l="nl">Nog niet beschikbaar. Je krijgt één mail zodra de test begint.</p>
+      <p class="fine" data-l="en">Not available yet. You'll get one email when testing starts.</p>
+    </div>
+
+    <figure class="chart" aria-label="Jaarlijkse kosten per maand">
+      <h2 data-l="nl">Zonder Twaalf: pieken. Met Twaalf: één lijn.</h2>
+      <h2 data-l="en">Without Twaalf: spikes. With Twaalf: one line.</h2>
+      <p data-l="nl">Voorbeeld van een huishouden, jaarkosten €3.120</p>
+      <p data-l="en">Example household, yearly costs €3,120</p>
+      <div class="bars" id="bars"></div>
+      <div class="months" id="months"></div>
+      <div class="key">
+        <span><i style="background:var(--amber)"></i><span data-l="nl">Rekening valt</span><span data-l="en">Bill is due</span></span>
+        <span><i style="background:var(--green)"></i><span data-l="nl">Wat je per maand opzij zet</span><span data-l="en">What you set aside each month</span></span>
+      </div>
+    </figure>
+  </section>
+</div>
+
+<section class="band">
+  <div class="wrap">
+    <h2 data-l="nl">Gemaakt voor hoe geld in Nederland werkt.</h2>
+    <h2 data-l="en">Built for how money works in the Netherlands.</h2>
+    <div class="points">
+      <div>
+        <h3 data-l="nl">Geen bankkoppeling nodig</h3><h3 data-l="en">No bank login needed</h3>
+        <p data-l="nl">Je vult zelf in, of je importeert een bestand uit je bankapp. Je bankgegevens geef je nooit af.</p>
+        <p data-l="en">Enter amounts yourself, or import a file from your banking app. You never hand over your bank login.</p>
+      </div>
+      <div>
+        <h3 data-l="nl">Je gegevens blijven bij jou</h3><h3 data-l="en">Your data stays with you</h3>
+        <p data-l="nl">Alles staat versleuteld op je eigen telefoon. Geen advertenties, geen verkoop van gegevens.</p>
+        <p data-l="en">Everything is stored encrypted on your own phone. No ads, and your data is never sold.</p>
+      </div>
+      <div>
+        <h3 data-l="nl">Vakantiegeld tot belastingteruggave</h3><h3 data-l="en">From holiday pay to tax refund</h3>
+        <p data-l="nl">Twaalf rekent met de pieken die hier normaal zijn: vakantiegeld in mei, eigen risico, jaarpremies.</p>
+        <p data-l="en">Twaalf plans around the Dutch peaks: holiday pay in May, the health insurance excess, yearly premiums.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap faq">
+  <h2 data-l="nl">Vragen</h2><h2 data-l="en">Questions</h2>
+  <div>
+    <details><summary data-l="nl">Wanneer kan ik het gebruiken?</summary><summary data-l="en">When can I use it?</summary>
+      <p data-l="nl">De eerste testversie is gepland voor het voorjaar van 2027. Mensen op de wachtlijst mogen als eerste meedoen.</p>
+      <p data-l="en">The first test version is planned for spring 2027. People on the waitlist get to try it first.</p></details>
+    <details><summary data-l="nl">Op welke apparaten?</summary><summary data-l="en">On which devices?</summary>
+      <p data-l="nl">Eerst iPhone en Android. Mac en Windows volgen later.</p>
+      <p data-l="en">iPhone and Android first. Mac and Windows later.</p></details>
+    <details><summary data-l="nl">Wat kost het?</summary><summary data-l="en">What does it cost?</summary>
+      <p data-l="nl">Dat staat nog niet vast. Er komt een gratis versie. Wachtlijst-leden horen het als eerste.</p>
+      <p data-l="en">Not decided yet. There will be a free version. Waitlist members hear first.</p></details>
+    <details><summary data-l="nl">Wat doen jullie met mijn e-mailadres?</summary><summary data-l="en">What happens to my email address?</summary>
+      <p data-l="nl">Het wordt alleen gebruikt voor deze wachtlijst. Je kunt je op elk moment laten verwijderen via de link in de mail.</p>
+      <p data-l="en">It's only used for this waitlist. You can have it removed at any time through the link in the email.</p></details>
+  </div>
+</div>
+
+<footer><div class="wrap"><span data-l="nl">Twaalf is in ontwikkeling. © 2026</span><span data-l="en">Twaalf is in development. © 2026</span></div></footer>
+
+<script>
+{
+  const FORM = 'https://tally.so/r/REPLACE_ME';
+  const join = document.getElementById('join');
+  join.href = FORM;
+
+  const due = [0,0,420,0,0,0,1200,0,0,0,385,1115];
+  const names = {2:'Auto',6:'Vakantie',10:'Eigen risico',11:'Premies'};
+  const namesEn = {2:'Car',6:'Holiday',10:'Excess',11:'Premiums'};
+  const max = 1300, flat = 3120/12;
+  const nl = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+  const en = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  const draw = lang => {
+    const lbl = lang==='en' ? namesEn : names;
+    document.getElementById('bars').innerHTML =
+      due.map((v,i)=>{const h=(v/max*100).toFixed(1)+'%';return `<div class="bar" style="--h:${h}">${v?`<span>${lbl[i]}</span>`:''}<b style="height:${h}"></b></div>`}).join('') +
+      `<div class="flat" style="bottom:${(flat/max*100).toFixed(1)}%"><em>€260 / ${lang==='en'?'month':'maand'}</em></div>`;
+    document.getElementById('months').innerHTML = (lang==='en'?en:nl).map(m=>`<span>${m}</span>`).join('');
+  };
+
+  const setLang = lang => {
+    document.documentElement.lang = lang;
+    document.getElementById('nl').setAttribute('aria-pressed', lang==='nl');
+    document.getElementById('en').setAttribute('aria-pressed', lang==='en');
+    draw(lang);
+    try{localStorage.setItem('twaalf-lang',lang)}catch(e){}
+  };
+  document.getElementById('nl').addEventListener('click',()=>setLang('nl'));
+  document.getElementById('en').addEventListener('click',()=>setLang('en'));
+  let start='nl';
+  try{start=localStorage.getItem('twaalf-lang')||(navigator.language.startsWith('nl')?'nl':'en')}catch(e){}
+  setLang(start);
+}
+</script>
+</body>
+</html>
